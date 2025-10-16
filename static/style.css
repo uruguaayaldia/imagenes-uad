@@ -1,0 +1,156 @@
+/* General Body Styles */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+}
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    background-color: #ffc107;
+    color: #000 !important;
+    padding: 0 10px;
+}
+.nav-link {
+    color: white !important;
+}
+
+/* Hero Section */
+.hero-section {
+    background: url('https://images.unsplash.com/photo-1544161515-cfd636dc23d5?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+    background-size: cover;
+    padding: 100px 0;
+    color: white;
+    position: relative;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.search-form .input-group {
+    max-width: 600px;
+    margin: 0 auto;
+}
+.search-form .form-control {
+    border-radius: 50px;
+    padding: 15px 25px;
+    border: none;
+}
+.search-form .form-control:first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.search-form .btn {
+    border-radius: 50px;
+    padding: 15px 25px;
+    background-color: #00aaff;
+    border: none;
+    margin-left: -50px;
+    z-index: 10;
+}
+
+/* CTA Asesor Section */
+.cta-asesor-section {
+    background-color: #00c2ff;
+    padding: 20px 0;
+}
+.btn-contact-asesor {
+    background-color: #00c2ff;
+    color: white;
+    font-weight: bold;
+    padding: 15px 30px;
+    border-radius: 50px;
+    border: 2px solid white;
+}
+.btn-contact-asesor:hover {
+    background-color: white;
+    color: #00c2ff;
+}
+.btn-contact-asesor .fa-whatsapp{
+    margin-right: 10px;
+}
+
+/* CTA Negocio Section */
+.cta-negocio-section {
+    background-color: #fdec00;
+    padding: 40px 0;
+}
+.cta-negocio-section h2 {
+    font-weight: bold;
+    color: #000;
+}
+.cta-negocio-section p {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+/* Horoscopo Section */
+.horoscopo-section {
+    padding: 50px 0;
+    background-color: #f4f4f4;
+}
+.horoscopo-box {
+    background-color: #00aaff;
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.horoscopo-box h3 {
+    font-weight: bold;
+}
+.btn-ver-signo {
+    background-color: #fdd835;
+    color: #333;
+    font-weight: bold;
+    padding: 10px 40px;
+    border-radius: 50px;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+.btn-ver-signo:hover {
+    background-color: #fbc02d;
+    color: #333;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25D366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 100;
+    line-height: 60px; /* Vertically center icon */
+}
+
+.whatsapp-float:hover {
+    color: white;
+}

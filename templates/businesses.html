@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Listado de Negocios{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<style>
+    #map { height: 600px; }
+    .business-list {
+        height: 600px;
+        overflow-y: auto;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center">Nuestros Negocios</h2>
+    <hr>
+    <div class="row">
+        <div class="col-md-4">
+            <h4>Negocios</h4>
+            <div class="list-group business-list">
+                {% for business in businesses %}
+                <a href="#" class="list-group-item list-group-item-action" data-lat="{{ business.latitude }}" data-lon="{{ business.longitude }}">
+                    <h5>{{ business.name }}</h5>
+                    <p class="mb-1">{{ business.address }}</p>
+                    <p class="mb-1"><strong>Días:</strong> {{ business.opening_days }}</p>
+                    {% if business.phone %}
+                    <a href="https://wa.me/{{ business.phone }}" target="_blank" class="btn btn-success btn-sm mt-2">
+                        <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                    </a>
+                    {% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div id="map"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var map = L.map('map').setView([-34.9011, -56.1645], 13); // Centered on Montevideo
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var businesses = [
+        {% for business in businesses %}
+        {
+            "name": "{{ business.name }}",
+            "lat": {{ business.latitude or 'null' }},
+            "lon": {{ business.longitude or 'null' }}
+        },
+        {% endfor %}
+    ];
+
+    businesses.forEach(function(business) {
+        if (business.lat && business.lon) {
+            L.marker([business.lat, business.lon]).addTo(map)
+                .bindPopup('<b>' + business.name + '</b>');
+        }
+    });
+
+    document.querySelectorAll('.list-group-item-action').forEach(item => {
+        item.addEventListener('click', event => {
+            event.preventDefault();
+            const lat = event.currentTarget.dataset.lat;
+            const lon = event.currentTarget.dataset.lon;
+            if (lat && lon) {
+                map.setView([lat, lon], 15);
+            }
+        });
+    });
+});
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}

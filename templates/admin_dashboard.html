@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Panel de Administrador{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Panel de Administrador</h2>
+    <hr>
+
+    <h3>Usuarios Registrados</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Admin</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.email }}</td>
+                <td>{% if user.is_admin %}Sí{% else %}No{% endif %}</td>
+                <td>
+                    {% if not user.is_admin %}
+                    <form action="{{ url_for('delete_user', user_id=user.id) }}" method="POST" onsubmit="return confirm('¿Estás seguro de que quieres eliminar este usuario y todos sus negocios?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="mt-5">Negocios Registrados</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Propietario</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for business in businesses %}
+            <tr>
+                <td>{{ business.id }}</td>
+                <td>{{ business.name }}</td>
+                <td>{{ business.owner.email }}</td>
+                <td>
+                    <form action="{{ url_for('admin_delete_business', business_id=business.id) }}" method="POST" onsubmit="return confirm('¿Estás seguro de que quieres eliminar este negocio?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('index') }}" class="btn btn-link mt-3">Volver al inicio</a>
+</div>
+{% endblock %}

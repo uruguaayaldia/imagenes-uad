@@ -1,0 +1,17 @@
+# Environment variables
+.env
+
+# Database file
+site.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Archives
+*.zip
+*.tar.gz
+
+# IDE / Editor specific
+.idea/
+.vscode/
