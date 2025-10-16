@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">1122</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="comidaDropdown" role="button" data-bs-toggle="dropdown">Comida</a>
+                    <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Action</a></li></ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="saludDropdown" role="button" data-bs-toggle="dropdown">Salud y Belleza</a>
+                     <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Action</a></li></ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="hogarDropdown" role="button" data-bs-toggle="dropdown">Hogar</a>
+                     <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Action</a></li></ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="autosDropdown" role="button" data-bs-toggle="dropdown">Autos</a>
+                     <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Action</a></li></ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="profesionalesDropdown" role="button" data-bs-toggle="dropdown">Profesionales</a>
+                     <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Action</a></li></ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('businesses') }}">Ver Negocios</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">5 de oro</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Horóscopo</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                {% if g.user %}
+                    {% if g.user.is_admin %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_dashboard') }}">Admin</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('dashboard') }}">Mis Negocios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}"><i class="fas fa-user-minus"></i> Cerrar sesión</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}"><i class="fas fa-user"></i> Iniciar sesión</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container text-center">
+            <h1>¿Necesitás una Masajista en tu zona?</h1>
+            <form class="search-form">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Productos o servicios">
+                    <input type="text" class="form-control" placeholder="Zona">
+                    <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+                </div>
+            </form>
+        </div>
+    </header>
+
+    <!-- CTA Asesor -->
+    <section class="cta-asesor-section">
+        <div class="container text-center">
+             <a href="#" class="btn btn-contact-asesor"><i class="fab fa-whatsapp"></i> CONTACTATE CON UN ASESOR</a>
+        </div>
+    </section>
+
+    <!-- CTA Negocio -->
+    <section class="cta-negocio-section">
+        <div class="container text-center">
+            <h2>¿Necesitás tu Negocio MÁS VISIBLE Online?</h2>
+            <p>desde $800 x mes</p>
+        </div>
+    </section>
+
+    <!-- Horoscopo Section -->
+    <section class="horoscopo-section">
+        <div class="container text-center">
+            <div class="horoscopo-box">
+                <h3><i class="fas fa-star"></i> Horóscopo Diario <i class="fas fa-star"></i></h3>
+                <a href="#" class="btn btn-ver-signo">Ver mi signo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp floating button -->
+    <a href="#" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
